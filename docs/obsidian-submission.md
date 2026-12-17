@@ -17,7 +17,7 @@
 |---|---|
 | Repository | `Fengsy2007/obsidian-diary-anchor` |
 | Plugin ID | `diary-anchor` |
-| Name | `日记锚点` |
+| Name | `日记阅读锚点` |
 | Author | `Fengsy2007` |
 | Description | `为每篇日记保存多个阅读锚点：无锚点恢复上次阅读位置，一个锚点自动跳转，多个锚点在右侧边栏选择跳转.` |
 
@@ -47,3 +47,12 @@
 2. 若需要修改版本，更新仓库文件后发布**新版本** Release（递增版本号），不要只改旧 Release 的说明。
 3. 审核通过后，插件会出现在 Obsidian「设置 → 第三方插件 → 浏览社区插件」和官网目录。
 4. 以后只需发布新 GitHub Release，用户即可在 Obsidian 内直接更新；不需要重新提交。
+
+## 若仍提示「名称不允许出现在现有插件中」
+
+官方提交页面的名称唯一性检查可能包含尚未同步到 `community-plugins.json` 的条目。按页面建议依次尝试：
+
+1. 保持 `id` 不变，只改 `manifest.json` 的 `name`：例如 `日记阅读锚点管理器`、`日记阅读位置锚点` 或 `Diary Reading Anchors`。
+2. 仍冲突时再改 `description`，突出「笔记阅读位置」而不是泛化的「锚点」。
+3. 最后才考虑改仓库名（会同时改变提交表单里的 Repository 字段）。
+4. 每次修改 `manifest.json` 后都要重新执行 `npm run package`，推送新提交，并替换 Release `1.0.0` 中的 `manifest.json` 资源。
