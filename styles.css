@@ -1,0 +1,256 @@
+/* 日记锚点 (Diary Anchor) — sidebar, modals and restore cloak.
+   All colors come from Obsidian theme variables so light/dark themes both work. */
+
+.diary-anchor-sidebar {
+  padding: 10px 10px 16px;
+  color: var(--text-normal);
+}
+
+.diary-anchor-header {
+  padding: 2px 6px 10px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.diary-anchor-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.diary-anchor-title {
+  font-size: var(--font-ui-medium);
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.diary-anchor-count {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--background-modifier-hover);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  line-height: 18px;
+  text-align: center;
+}
+
+.diary-anchor-count:empty {
+  display: none;
+}
+
+.diary-anchor-file {
+  margin-top: 4px;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.diary-anchor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+}
+
+.diary-anchor-single-hint {
+  margin: 0 4px 6px;
+  padding: 6px 8px;
+  border-radius: var(--radius-s);
+  background: var(--background-secondary);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.45;
+}
+
+.diary-anchor-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 8px 8px 8px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-m);
+  cursor: pointer;
+  transition:
+    background-color 80ms ease,
+    border-color 80ms ease;
+}
+
+.diary-anchor-item:hover {
+  background: var(--background-modifier-hover);
+}
+
+.diary-anchor-item:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: -2px;
+}
+
+.diary-anchor-item-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.diary-anchor-item-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.diary-anchor-item-name {
+  flex: 1 1 auto;
+  overflow: hidden;
+  color: var(--text-normal);
+  font-size: var(--font-ui-small);
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.diary-anchor-badge {
+  flex: 0 0 auto;
+  padding: 1px 6px;
+  border-radius: var(--radius-s);
+  background: var(--background-modifier-error);
+  color: var(--text-error);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.diary-anchor-item-snippet {
+  display: -webkit-box;
+  margin-top: 3px;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.45;
+  word-break: break-word;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.diary-anchor-item-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 2px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 80ms ease;
+}
+
+.diary-anchor-item:hover .diary-anchor-item-actions,
+.diary-anchor-item:focus-within .diary-anchor-item-actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.diary-anchor-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 3px;
+  border: none;
+  border-radius: var(--radius-s);
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.diary-anchor-icon-button:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.diary-anchor-icon-button svg {
+  width: 14px;
+  height: 14px;
+}
+
+.diary-anchor-empty {
+  padding: 22px 10px 10px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.55;
+  text-align: center;
+}
+
+.diary-anchor-empty-title {
+  margin-bottom: 6px;
+  color: var(--text-normal);
+  font-size: var(--font-ui-small);
+  font-weight: 500;
+}
+
+.diary-anchor-empty-hint {
+  color: var(--text-muted);
+}
+
+.diary-anchor-empty-note {
+  margin-top: 12px;
+  color: var(--text-faint);
+  line-height: 1.5;
+}
+
+/* Prompt / confirm modals */
+
+.diary-anchor-modal .diary-anchor-prompt-input {
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.diary-anchor-confirm-message {
+  margin: 0 0 16px;
+  color: var(--text-normal);
+  line-height: 1.55;
+  white-space: pre-line;
+}
+
+.diary-anchor-modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* Hide note content briefly while an automatic restore is being applied. */
+
+.diary-anchor-hiding {
+  opacity: 0 !important;
+  transition: none !important;
+}
+
+.diary-anchor-cloaked {
+  cursor: default;
+}
+
+/* Status bar entry: "锚点 N" — always-visible way to open the anchor list. */
+
+.diary-anchor-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.diary-anchor-status:hover .diary-anchor-status-text {
+  color: var(--text-accent);
+}
+
+.diary-anchor-status.is-empty {
+  opacity: 0.65;
+}
+
+.diary-anchor-status-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.diary-anchor-status-icon svg {
+  width: 14px;
+  height: 14px;
+}

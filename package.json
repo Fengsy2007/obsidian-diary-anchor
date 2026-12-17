@@ -1,0 +1,41 @@
+{
+  "name": "diary-anchor",
+  "version": "1.0.0",
+  "description": "Obsidian plugin: per-diary reading anchors and reading position restoration",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Fengsy2007/obsidian-diary-anchor.git"
+  },
+  "homepage": "https://github.com/Fengsy2007/obsidian-diary-anchor#readme",
+  "bugs": {
+    "url": "https://github.com/Fengsy2007/obsidian-diary-anchor/issues"
+  },
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc --noEmit && node esbuild.config.mjs production",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "package": "node scripts/package.mjs",
+    "check:release": "node scripts/check-release.mjs"
+  },
+  "keywords": [
+    "obsidian",
+    "obsidian-plugin",
+    "diary",
+    "anchor",
+    "reading-position"
+  ],
+  "author": "Fengsy2007",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.28.2",
+    "obsidian": "^1.16.0",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3"
+  }
+}

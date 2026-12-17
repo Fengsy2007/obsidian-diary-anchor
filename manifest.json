@@ -1,0 +1,9 @@
+{
+  "id": "diary-anchor",
+  "name": "日记锚点",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "为每篇日记保存多个阅读锚点：无锚点恢复上次阅读位置，一个锚点自动跳转，多个锚点在右侧边栏选择跳转。",
+  "author": "Fengsy2007",
+  "isDesktopOnly": true
+}

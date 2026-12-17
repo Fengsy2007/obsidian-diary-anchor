@@ -1,0 +1,7 @@
+node_modules/
+main.js
+*.log
+dist/
+.DS_Store
+.workbuddy/
+data.json
