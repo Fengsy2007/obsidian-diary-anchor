@@ -1,26 +1,27 @@
-# 日记阅读锚点（Diary Reading Anchors）— Obsidian 长文本阅读定位助手
+# Diary Anchor 🔖
+
+让长文阅读，不必每次重新开始。
+
+A lightweight Obsidian plugin for managing reading positions and named anchors in long Markdown notes.
 
 [![CI](https://github.com/Fengsy2007/obsidian-diary-anchor/actions/workflows/ci.yml/badge.svg)](https://github.com/Fengsy2007/obsidian-diary-anchor/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![GitHub release](https://img.shields.io/github/v/release/Fengsy2007/obsidian-diary-anchor)](https://github.com/Fengsy2007/obsidian-diary-anchor/releases)
 
-> **English:** A lightweight Obsidian desktop plugin built for **long-form reading** — journals, development and research reports, long-term logs, technical docs and more. It keeps named reading anchors in any Markdown note so you always resume exactly where you left off. See [README.en.md](README.en.md).
+**适用于：**
 
-一个轻量的 Obsidian 桌面端插件，专为**长文本阅读**设计：为每一篇笔记保存多个「阅读锚点」，重新打开时按锚点数量自动选择最合适的定位方式——**0 个锚点恢复上次阅读位置，1 个锚点自动跳转，2 个及以上锚点在右侧栏手动选择**。长文不必每次从头翻找，接着上次的位置或你标记的段落继续读。
+- 日记与个人记录
+- 读书笔记与学习资料
+- 长篇文章与研究文档
+- 小说草稿与项目文档
 
-**适用场景**（任何"篇幅长、分多次读、想准确回到某处"的 Markdown 笔记）：
+轻量、本地、专注阅读体验。
 
-- **日记 / 随笔**：接着上次的段落继续写、继续读。
-- **代码开发报告 / 技术研究报告**：在关键章节做标记，下次直接跳回正在看的实现或结论。
-- **长期记录**：项目日志、实验记录、读书笔记、健康或习惯追踪，长期累积后仍能快速回到上次位置。
-- **技术文档 / 手册**、**长篇小说 / 论文**：多处标注，随点随跳。
-
-> 说明：插件显示名为 `Diary Reading Anchors`（早期叫「日记锚点」），仓库与命令 ID 沿用 `diary-anchor` 以保持兼容；它并不限于日记，适用于仓库中的**任意 Markdown 笔记**。
-
-- 完全本地、离线运行，不需要数据库、服务器、账号或联网；不发送任何遥测数据。
-- 只读写插件自己的 `data.json`，**从不修改笔记的 Markdown 正文**。
-- 仅支持 Windows / macOS / Linux 桌面版 Obsidian（`isDesktopOnly: true`），不面向移动端。
-- 仓库地址：<https://github.com/Fengsy2007/obsidian-diary-anchor>；安装文件请从 [Releases](https://github.com/Fengsy2007/obsidian-diary-anchor/releases) 下载。
+> 插件在 Obsidian 社区目录中的显示名为 **Diary Reading Anchors**（早期叫「日记锚点」），仓库与命令 ID 沿用 `diary-anchor` 以保持兼容。下方为完整使用说明。
+>
+> 三种定位方式：**0 个锚点**恢复上次阅读位置，**1 个锚点**自动跳转，**2 个及以上**在右侧栏选择。完全本地、离线运行；只读写插件自己的 `data.json`，从不修改笔记正文。详见 [README.en.md](README.en.md) 的英文摘要。
+>
+> 仓库：<https://github.com/Fengsy2007/obsidian-diary-anchor> · 安装文件：[Releases](https://github.com/Fengsy2007/obsidian-diary-anchor/releases) · 仅支持桌面版 Obsidian 1.7.2+。
 
 ---
 
