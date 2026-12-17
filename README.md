@@ -1,15 +1,24 @@
-# 日记锚点（Diary Anchor）
+# 日记阅读锚点（Diary Reading Anchors）— Obsidian 长文本阅读定位助手
 
 [![CI](https://github.com/Fengsy2007/obsidian-diary-anchor/actions/workflows/ci.yml/badge.svg)](https://github.com/Fengsy2007/obsidian-diary-anchor/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![GitHub release](https://img.shields.io/github/v/release/Fengsy2007/obsidian-diary-anchor)](https://github.com/Fengsy2007/obsidian-diary-anchor/releases)
 
-> **English:** A lightweight Obsidian desktop plugin that keeps named reading anchors per note. Open a note with 0 anchors to restore your last reading position, 1 anchor to jump to it, or 2+ anchors to pick one from the sidebar. See [README.en.md](README.en.md).
+> **English:** A lightweight Obsidian desktop plugin built for **long-form reading** — journals, development and research reports, long-term logs, technical docs and more. It keeps named reading anchors in any Markdown note so you always resume exactly where you left off. See [README.en.md](README.en.md).
 
-一个轻量的 Obsidian 桌面端插件：为每篇日记保存多个「阅读锚点」，并在打开日记时按锚点数量自动选择最合适的定位方式——**0 个锚点恢复上次阅读位置，1 个锚点自动跳转，2 个及以上锚点在右侧栏手动选择**。
+一个轻量的 Obsidian 桌面端插件，专为**长文本阅读**设计：为每一篇笔记保存多个「阅读锚点」，重新打开时按锚点数量自动选择最合适的定位方式——**0 个锚点恢复上次阅读位置，1 个锚点自动跳转，2 个及以上锚点在右侧栏手动选择**。长文不必每次从头翻找，接着上次的位置或你标记的段落继续读。
+
+**适用场景**（任何"篇幅长、分多次读、想准确回到某处"的 Markdown 笔记）：
+
+- **日记 / 随笔**：接着上次的段落继续写、继续读。
+- **代码开发报告 / 技术研究报告**：在关键章节做标记，下次直接跳回正在看的实现或结论。
+- **长期记录**：项目日志、实验记录、读书笔记、健康或习惯追踪，长期累积后仍能快速回到上次位置。
+- **技术文档 / 手册**、**长篇小说 / 论文**：多处标注，随点随跳。
+
+> 说明：插件显示名为 `Diary Reading Anchors`（早期叫「日记锚点」），仓库与命令 ID 沿用 `diary-anchor` 以保持兼容；它并不限于日记，适用于仓库中的**任意 Markdown 笔记**。
 
 - 完全本地、离线运行，不需要数据库、服务器、账号或联网；不发送任何遥测数据。
-- 只读写插件自己的 `data.json`，**从不修改日记 Markdown 内容**。
+- 只读写插件自己的 `data.json`，**从不修改笔记的 Markdown 正文**。
 - 仅支持 Windows / macOS / Linux 桌面版 Obsidian（`isDesktopOnly: true`），不面向移动端。
 - 仓库地址：<https://github.com/Fengsy2007/obsidian-diary-anchor>；安装文件请从 [Releases](https://github.com/Fengsy2007/obsidian-diary-anchor/releases) 下载。
 
@@ -22,7 +31,7 @@
 | 在光标所在段落创建锚点 | 命令面板「添加日记锚点」；编辑区右键菜单「添加日记锚点」 |
 | 在阅读模式当前位置创建锚点 | 命令面板「添加日记锚点」（取视口顶部第一个可见段落） |
 | 自定义锚点名称 | 创建时弹窗预填段落开头文字，可修改；留空则用自动名称 |
-| 查看当前日记的锚点 | **底部状态栏「🔖 锚点 N」**（点击打开，再点收起）、左侧丝带书签图标（同样可开/关），或命令「打开锚点侧栏」 |
+| 查看当前笔记的锚点 | **底部状态栏「🔖 锚点 N」**（点击打开，再点收起）、左侧丝带书签图标（同样可开/关），或命令「打开锚点侧栏」 |
 | 跳转到锚点 | 点击侧栏中的锚点条目（也可聚焦后按 Enter / 空格） |
 | 重命名锚点 | 侧栏条目悬停后的铅笔按钮，或右键 →「重命名」 |
 | 删除锚点 | 侧栏条目悬停后的垃圾桶按钮，或右键 →「删除锚点」（带确认弹窗） |
@@ -30,11 +39,11 @@
 
 ### 三种恢复模式（严格互斥）
 
-「打开日记」指在该标签页中真正切换到一个文件（例如从文件列表点击、快速切换、重新打开）。切换标签页焦点、切换编辑/阅读视图、点击已打开的标签页、通过标题/块链接或搜索结果跳转，都**不算**打开，不会触发自动滚动。
+「打开笔记」指在该标签页中真正切换到一个文件（例如从文件列表点击、快速切换、重新打开）。切换标签页焦点、切换编辑/阅读视图、点击已打开的标签页、通过标题/块链接或搜索结果跳转，都**不算**打开，不会触发自动滚动。
 
-| 当前日记的锚点数 | 打开时的行为 |
+| 当前笔记的锚点数 | 打开时的行为 |
 |---|---|
-| **2 个及以上**（模式一） | **不自动滚动**；自动打开并刷新右侧锚点菜单，列出这篇日记的全部锚点，等你自己点选 |
+| **2 个及以上**（模式一） | **不自动滚动**；自动打开并刷新右侧锚点菜单，列出这篇笔记的全部锚点，等你自己点选 |
 | **恰好 1 个**（模式三） | 自动跳转到该锚点；若锚点因原文大幅修改而无法定位，会提示并退回上次阅读位置 |
 | **0 个**（模式二） | 自动恢复上次阅读位置；第一次打开（没有记录）时不跳转；恢复时优先按语义段落定位，找不到再按滚动行号/比例/像素兜底 |
 
@@ -42,7 +51,7 @@
 
 - 手动锚点优先于普通阅读位置：只要有锚点（1 个或以上），就不会执行模式二的自动恢复。
 - 即使有锚点，普通阅读位置仍然在后台记录（但你每次滚动都会被新的定位覆盖），它只在「0 个锚点」或「唯一锚点失效」时作为降级方案使用。
-- 在编辑模式中新增/删除锚点不会立刻把视图拉走，模式判定只发生在打开日记的那一刻；侧栏列表会即时刷新。
+- 在编辑模式中新增/删除锚点不会立刻把视图拉走，模式判定只发生在打开笔记的那一刻；侧栏列表会即时刷新。
 
 ---
 
