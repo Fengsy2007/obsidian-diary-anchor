@@ -23,7 +23,7 @@ Anchors are matched by normalized paragraph text, surrounding context and headin
 2. Put the three files into `<your vault>/.obsidian/plugins/diary-anchor/`.
 3. Restart Obsidian and enable **日记锚点** under Settings → Community plugins.
 
-Desktop Obsidian 1.5.0+ is required (tested on 1.15.1, Windows). Mobile is not supported.
+Desktop Obsidian 1.7.2+ is required (tested on 1.15.1, Windows). Mobile is not supported.
 
 ## Find the anchor list
 

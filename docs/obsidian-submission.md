@@ -31,7 +31,7 @@
 - [x] 仓库根目录有 `README.md`、`LICENSE`、`manifest.json`
 - [x] `manifest.json` 中 `version: 1.0.0`，Release tag 同为 `1.0.0`
 - [x] Release `1.0.0` 附带 `main.js`、`manifest.json`、`styles.css`
-- [x] `versions.json` 包含 `"1.0.0": "1.5.0"`
+- [x] `versions.json` 包含 `"1.0.0": "1.7.2"`（与 `minAppVersion` 一致；代码用到 `Workspace.revealLeaf`，@since 1.7.2）
 - [x] `isDesktopOnly: true`；无 `fundingUrl`
 - [x] 命令 ID 为 `add-diary-anchor` / `open-anchor-sidebar`，未重复包含插件 ID
 - [x] 无遥测、无联网请求、无广告、无自动更新、无混淆代码

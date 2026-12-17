@@ -28,7 +28,7 @@ try {
 
   check(manifest.id === "diary-anchor", "manifest.id is diary-anchor");
   check(manifest.author === "Fengsy2007", "manifest.author is set");
-  check(manifest.minAppVersion === "1.5.0", "manifest.minAppVersion is set");
+  check(manifest.minAppVersion === "1.7.2", "manifest.minAppVersion is set");
   check(manifest.isDesktopOnly === true, "manifest.isDesktopOnly is true");
   check(manifest.version === pkg.version, "manifest.version matches package.json");
   check(

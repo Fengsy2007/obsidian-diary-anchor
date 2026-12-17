@@ -118,7 +118,7 @@ npm run package         → 产出 dist/diary-anchor/（main.js、manifest.json�
 | 路径 | 说明 |
 |---|---|
 | `main.js`（根目录） | 可直接使用的构建产物（与 `dist/diary-anchor/main.js` 一致） |
-| `manifest.json` | 插件清单：`id: diary-anchor`，`version: 1.0.0`，`minAppVersion: 1.5.0`，`isDesktopOnly: true` |
+| `manifest.json` | 插件清单：`id: diary-anchor`，`version: 1.0.0`，`minAppVersion: 1.7.2`，`isDesktopOnly: true` |
 | `styles.css` | 侧栏、弹窗、遮罩样式（跟随 Obsidian 主题变量） |
 | `dist/diary-anchor/` | 打包好的安装文件夹：把整个文件夹复制到 `<仓库>/.obsidian/plugins/diary-anchor/` 即可 |
 | `src/` | 全部 TypeScript 源码（9 个模块） |
