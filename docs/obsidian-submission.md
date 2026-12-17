@@ -17,11 +17,13 @@
 |---|---|
 | Repository | `Fengsy2007/obsidian-diary-anchor` |
 | Plugin ID | `diary-anchor` |
-| Name | `日记阅读锚点` |
+| Name | `Diary Reading Anchors` |
 | Author | `Fengsy2007` |
 | Description | `为每篇日记保存多个阅读锚点：无锚点恢复上次阅读位置，一个锚点自动跳转，多个锚点在右侧边栏选择跳转.` |
 
-`id` 已在 `obsidianmd/obsidian-releases/community-plugins.json` 中确认未被占用，且不含 `obsidian`。描述 49 字符（≤250），以英文句点结尾。
+**显示名必须是纯英文 + 基本拉丁字母。** 官方命名指南明确：名称只能使用基本拉丁字母，除连字符/加号/括号外不允许标点、表情符号或特殊字符；每个插件名称必须唯一，不得包含 `Obsidian` 变体或 `Plugin` 一词。中文显示名（如「日记锚点」「日记阅读锚点」）会被直接拒绝，报「名称不允许出现在目录中」。因此 `manifest.json` 的 `name` 使用英文 `Diary Reading Anchors`，而 `id` 仍为 `diary-anchor`（与插件文件夹名一致，保证 `onExternalSettingsChange` 等方法可被正确调用）。
+
+`id` 与英文名称均已在 `obsidianmd/obsidian-releases/community-plugins.json` 中确认未被占用（含 `Diary` 的仅有 Random Structural Diary，含 `Anchor` 的无），且不含 `obsidian`。描述 49 字符（≤250），以英文句点结尾。
 
 ## 提交前检查清单
 
@@ -48,11 +50,14 @@
 3. 审核通过后，插件会出现在 Obsidian「设置 → 第三方插件 → 浏览社区插件」和官网目录。
 4. 以后只需发布新 GitHub Release，用户即可在 Obsidian 内直接更新；不需要重新提交。
 
-## 若仍提示「名称不允许出现在现有插件中」
+## 若仍提示「名称不允许出现在目录中」
 
-官方提交页面的名称唯一性检查可能包含尚未同步到 `community-plugins.json` 的条目。按页面建议依次尝试：
+先按命名指南逐条自查：**必须纯英文 + 基本拉丁字母，无标点（连字符/加号/括号除外）、无中文、无表情、无特殊字符，不含 `Obsidian` 变体或 `Plugin`，且唯一**。确认 `manifest.json` 的 `name` 实际已同步到**提交表单的 Name 字段和 Release 资源**（提交页面读取的是 Release 里的 manifest，不是仓库里的最新代码）。
 
-1. 保持 `id` 不变，只改 `manifest.json` 的 `name`：例如 `日记阅读锚点管理器`、`日记阅读位置锚点` 或 `Diary Reading Anchors`。
-2. 仍冲突时再改 `description`，突出「笔记阅读位置」而不是泛化的「锚点」。
-3. 最后才考虑改仓库名（会同时改变提交表单里的 Repository 字段）。
-4. 每次修改 `manifest.json` 后都要重新执行 `npm run package`，推送新提交，并替换 Release `1.0.0` 中的 `manifest.json` 资源。
+若确认是唯一性冲突，保持 `id` 不变，依次尝试其他英文名：
+
+1. `Diary Anchor Positions`
+2. `Diary Reading Position Anchors`
+3. `Diary Note Anchors`
+
+仍冲突时再改 `description` 突出「reading position」而非泛化的「anchor」。每次修改 `manifest.json` 后都要重新执行 `npm run package`，推送新提交，并替换 Release `1.0.0` 中的 `manifest.json` 资源。
