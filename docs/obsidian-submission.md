@@ -1,0 +1,49 @@
+# 提交到 Obsidian 官方社区目录
+
+> 适用时间：2026 年 12 月。官方已从「向 `obsidianmd/obsidian-releases` 提 PR」改为通过社区目录网页提交，旧教程里的 PR 流程已过时。
+
+## 入口与账号
+
+- 提交入口：<https://community.obsidian.md>
+- 需要 **Obsidian 账号**登录，并在个人资料中**绑定 GitHub 账号**（用于验证仓库所有权）。
+- 官方开发者文档：
+  - <https://docs.obsidian.md/Plugins/Releasing/Submit+your+plugin>
+  - <https://docs.obsidian.md/community-directory/developer-policies>
+  - <https://docs.obsidian.md/community-directory/submission-requirements-for-plugins>
+
+## 提交表单可直接使用的内容
+
+| 字段 | 值 |
+|---|---|
+| Repository | `Fengsy2007/obsidian-diary-anchor` |
+| Plugin ID | `diary-anchor` |
+| Name | `日记锚点` |
+| Author | `Fengsy2007` |
+| Description | `为每篇日记保存多个阅读锚点：无锚点恢复上次阅读位置，一个锚点自动跳转，多个锚点在右侧边栏选择跳转.` |
+
+`id` 已在 `obsidianmd/obsidian-releases/community-plugins.json` 中确认未被占用，且不含 `obsidian`。描述 49 字符（≤250），以英文句点结尾。
+
+## 提交前检查清单
+
+- [x] 仓库公开，源码在 GitHub：`Fengsy2007/obsidian-diary-anchor`
+- [x] 仓库根目录有 `README.md`、`LICENSE`、`manifest.json`
+- [x] `manifest.json` 中 `version: 1.0.0`，Release tag 同为 `1.0.0`
+- [x] Release `1.0.0` 附带 `main.js`、`manifest.json`、`styles.css`
+- [x] `versions.json` 包含 `"1.0.0": "1.5.0"`
+- [x] `isDesktopOnly: true`；无 `fundingUrl`
+- [x] 命令 ID 为 `add-diary-anchor` / `open-anchor-sidebar`，未重复包含插件 ID
+- [x] 无遥测、无联网请求、无广告、无自动更新、无混淆代码
+- [x] MIT 许可证 + `THIRD-PARTY-NOTICES.md` 来源说明
+- [x] 只读仓库内 Markdown，不修改日记正文；数据只保存在本仓库 `.obsidian/plugins/diary-anchor/data.json`
+- [x] CI 通过（38 个测试，发布自检 17 项）
+
+## 人工审核可能被问到的点
+
+插件为保证「打开日记自动定位」的准确性，包装了 `WorkspaceLeaf.prototype.setViewState` 以拦截纯文件打开，并使用 `currentMode.getScroll()/applyScroll(line)` 获取/设置 Obsidian 的文档行号滚动位置；阅读视图渲染器未就绪时会重试。上述行为均只作用于 Obsidian 工作区视图，不联网、不修改日记正文、不访问仓库外文件，且都有像素滚动与原生 API 兜底。若审核要求调整，可回退为纯公开 API 或移除原型包装，代价是启动恢复精度下降。
+
+## 提交后
+
+1. 自动审核通常几分钟内给出结果；按提示修正仓库内容。
+2. 若需要修改版本，更新仓库文件后发布**新版本** Release（递增版本号），不要只改旧 Release 的说明。
+3. 审核通过后，插件会出现在 Obsidian「设置 → 第三方插件 → 浏览社区插件」和官网目录。
+4. 以后只需发布新 GitHub Release，用户即可在 Obsidian 内直接更新；不需要重新提交。

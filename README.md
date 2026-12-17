@@ -302,3 +302,4 @@ diary-anchor/
 
 - 发现 bug、提需求或提交代码前请先看 [`CONTRIBUTING.md`](CONTRIBUTING.md)；安全问题请按 [`SECURITY.md`](SECURITY.md) 私下反馈，不要在公开 issue 里贴你的日记内容或插件数据。
 - 版本变更记录见 [`CHANGELOG.md`](CHANGELOG.md)；下载安装文件请到 [GitHub Releases](https://github.com/Fengsy2007/obsidian-diary-anchor/releases)。
+- 提交 Obsidian 官方社区目录所需的账号、字段与检查清单见 [`docs/obsidian-submission.md`](docs/obsidian-submission.md)。
