@@ -25,7 +25,7 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
-      - run: npm run build
+      - run: npm run package
       - run: npm run check:release
       - name: Upload installable plugin files
         if: matrix.node-version == '22.x'
