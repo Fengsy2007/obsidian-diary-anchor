@@ -2,6 +2,13 @@
 
 All notable changes to this project are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-17
+
+### Changed
+
+- Plugin display name is now the English `Diary Reading Anchors` to comply with the community directory naming rules (English name, basic Latin letters only).
+- `minAppVersion` raised to 1.7.2 to match the `Workspace.revealLeaf` API used by the code; `versions.json` updated accordingly.
+
 ## [1.0.0] - 2026-12-15
 
 ### Added

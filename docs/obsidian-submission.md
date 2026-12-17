@@ -29,9 +29,11 @@
 
 - [x] 仓库公开，源码在 GitHub：`Fengsy2007/obsidian-diary-anchor`
 - [x] 仓库根目录有 `README.md`、`LICENSE`、`manifest.json`
-- [x] `manifest.json` 中 `version: 1.0.0`，Release tag 同为 `1.0.0`
-- [x] Release `1.0.0` 附带 `main.js`、`manifest.json`、`styles.css`
-- [x] `versions.json` 包含 `"1.0.0": "1.7.2"`（与 `minAppVersion` 一致；代码用到 `Workspace.revealLeaf`，@since 1.7.2）
+- [x] `manifest.json` 中 `version: 1.0.1`，Release tag 同为 `1.0.1`
+- [x] Release `1.0.1` 附带 `main.js`、`manifest.json`、`styles.css`
+- [x] `versions.json` 包含 `"1.0.1": "1.7.2"`（与 `minAppVersion` 一致；代码用到 `Workspace.revealLeaf`，@since 1.7.2）
+
+> 审核反馈的处理方式：目录条目一旦 live，自动审核绑定的是当时的 tag（如 `1.0.0` / commit `703d4da`）。修改仓库代码后必须**发布递增版本的新 Release**（如 `1.0.1`），审核器才会重新读取；只推 main 或改动旧 Release 的描述都不会触发复审。
 - [x] `isDesktopOnly: true`；无 `fundingUrl`
 - [x] 命令 ID 为 `add-diary-anchor` / `open-anchor-sidebar`，未重复包含插件 ID
 - [x] 无遥测、无联网请求、无广告、无自动更新、无混淆代码
@@ -60,4 +62,4 @@
 2. `Diary Reading Position Anchors`
 3. `Diary Note Anchors`
 
-仍冲突时再改 `description` 突出「reading position」而非泛化的「anchor」。每次修改 `manifest.json` 后都要重新执行 `npm run package`，推送新提交，并替换 Release `1.0.0` 中的 `manifest.json` 资源。
+仍冲突时再改 `description` 突出「reading position」而非泛化的「anchor」。每次修改 `manifest.json` 后都要重新执行 `npm run package`，递增版本号并发布新 Release（而不是改动旧 Release 的资源）。

@@ -1,6 +1,6 @@
 {
   "name": "diary-anchor",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Obsidian plugin: per-diary reading anchors and reading position restoration",
   "repository": {
     "type": "git",
