@@ -50,7 +50,23 @@
 1. 自动审核通常几分钟内给出结果；按提示修正仓库内容。
 2. 若需要修改版本，更新仓库文件后发布**新版本** Release（递增版本号），不要只改旧 Release 的说明。
 3. 审核通过后，插件会出现在 Obsidian「设置 → 第三方插件 → 浏览社区插件」和官网目录。
-4. 以后只需发布新 GitHub Release，用户即可在 Obsidian 内直接更新；不需要重新提交。
+4. 以后只需发布新 GitHub Release，用户即可在 Obsidian 内直接更新；**不需要重新提交**。官方明确写道：只需提交初始版本（"You only need to submit the initial version of your plugin"）。
+
+### 已发布条目的两种更新（2026-12 官方界面）
+
+**A. 版本更新（让用户装到新版本）**
+
+- 发布递增版本的 GitHub Release 即可，官方会定期自动扫描。当前 `1.1.0` Release 已发布，无需再次提交。
+- 想立刻生效：登录 <https://community.obsidian.md> → 侧栏 **Plugins** → **Your entries** → 点开 **Diary Reading Anchors** → 右上角 **「...」→「Check for new releases」**。
+- 若某次审核有 error 需修复：改好仓库后发新 Release，再用 **「...」→「Request review」** 强制立即复审。
+- 用户侧：Obsidian → 设置 → 第三方插件 → 浏览/已安装插件 → 检查更新，即可装到 1.1.0。
+
+**B. 目录页介绍文字更新（短描述 / 长描述）**
+
+- 目录页顶部的 Short description 和 Overview 里的长描述是**目录自己存的文案**，改 GitHub README 不会自动同步到已发布的条目。
+- 修改路径：登录 <https://community.obsidian.md> → **Plugins** → **Your entries** → 选中条目 → **Edit listing** → 修改 **Short description** / **Long description** → **Save**。
+- Edit listing 可改：图标、短描述、长描述、分类、付款类型、截图（桌面最多 5 张 1200×800，移动端最多 5 张 900×1600，JPEG/PNG/WebP，单张 ≤5MB）。**不能**在这里改显示名或仓库地址。
+- 官方条目页：<https://community.obsidian.md/plugins/diary-anchor>。当前该页仍显示旧介绍（顶部短描述是旧中文，Overview 长描述仍是「仅支持桌面版」的旧 README 快照），需要按上面的路径手动更新。
 
 ## 若仍提示「名称不允许出现在目录中」
 
