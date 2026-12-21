@@ -1,27 +1,28 @@
-# Diary Anchor 🔖
+# Diary Reading Anchors 🔖
 
 让长文阅读，不必每次重新开始。
 
-A lightweight Obsidian plugin for managing reading positions and named anchors in long Markdown notes.
+一个轻量的 Obsidian 插件：为长篇 Markdown 笔记保存多个命名锚点与阅读位置，下次打开时按锚点数量自动定位——桌面端与移动端（Android / iOS）均可用。
 
 [![CI](https://github.com/Fengsy2007/obsidian-diary-anchor/actions/workflows/ci.yml/badge.svg)](https://github.com/Fengsy2007/obsidian-diary-anchor/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![GitHub release](https://img.shields.io/github/v/release/Fengsy2007/obsidian-diary-anchor)](https://github.com/Fengsy2007/obsidian-diary-anchor/releases)
 
-**适用于：**
+**核心机制（按当前笔记的锚点数量自动选择，严格互斥）：**
 
-- 日记与个人记录
-- 读书笔记与学习资料
-- 长篇文章与研究文档
-- 小说草稿与项目文档
+| 锚点数 | 打开笔记时的行为 |
+|---|---|
+| 0 个 | 恢复上次的阅读位置 |
+| 1 个 | 自动跳到该锚点 |
+| 2 个及以上 | 不自动滚动，打开右侧锚点栏让你挑选 |
 
-轻量、本地、专注阅读体验。
+**适用场景：** 日记与个人记录、读书笔记与学习资料、长篇文章与研究文档、小说草稿与项目文档——凡是读到一半、希望下次接着读的长文本。
 
-> 插件在 Obsidian 社区目录中的显示名为 **Diary Reading Anchors**（早期叫「日记锚点」），仓库与命令 ID 沿用 `diary-anchor` 以保持兼容。下方为完整使用说明。
+完全本地、离线运行：只读写插件自己的 `data.json`，不修改笔记正文，无账号、无网络请求。
+
+> 仓库名与命令 ID 沿用 `diary-anchor` 以保持兼容；Obsidian 社区目录显示名为 **Diary Reading Anchors**（早期叫「日记锚点 / Diary Anchor」）。完整使用说明见下方，英文摘要见 [README.en.md](README.en.md)。
 >
-> 三种定位方式：**0 个锚点**恢复上次阅读位置，**1 个锚点**自动跳转，**2 个及以上**在右侧栏选择。完全本地、离线运行；只读写插件自己的 `data.json`，从不修改笔记正文。详见 [README.en.md](README.en.md) 的英文摘要。
->
-> 仓库：<https://github.com/Fengsy2007/obsidian-diary-anchor> · 安装文件：[Releases](https://github.com/Fengsy2007/obsidian-diary-anchor/releases) · 支持桌面版与移动端（Android / iOS）Obsidian 1.7.2+。
+> 支持 Obsidian 1.7.2+，桌面（Windows / macOS / Linux）与移动端（Android / iOS）。安装文件：[Releases](https://github.com/Fengsy2007/obsidian-diary-anchor/releases) · 仓库：<https://github.com/Fengsy2007/obsidian-diary-anchor>
 
 ---
 
