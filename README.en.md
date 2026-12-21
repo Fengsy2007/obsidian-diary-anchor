@@ -1,24 +1,28 @@
-# Diary Anchor 🔖
+# Diary Reading Anchors 🔖
 
 Read long documents without starting over each time.
 
-A lightweight Obsidian plugin for managing reading positions and named anchors in long Markdown notes.
+A lightweight Obsidian plugin that saves multiple named anchors and reading positions in long Markdown notes, then picks the right behavior automatically when you reopen a note — on desktop and mobile (Android / iOS) alike.
 
 [![CI](https://github.com/Fengsy2007/obsidian-diary-anchor/actions/workflows/ci.yml/badge.svg)](https://github.com/Fengsy2007/obsidian-diary-anchor/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![GitHub release](https://img.shields.io/github/v/release/Fengsy2007/obsidian-diary-anchor)](https://github.com/Fengsy2007/obsidian-diary-anchor/releases)
 
-**Good for:**
+**Core behavior (exactly one, chosen by the note's anchor count):**
 
-- Journals and personal records
-- Reading notes and study material
-- Long articles and research documents
-- Novel drafts and project documents
+| Anchors | When you reopen the note |
+|---|---|
+| 0 | Restore the last reading position |
+| 1 | Jump straight to that anchor |
+| 2 or more | No auto-scroll; the anchor sidebar opens so you can choose |
 
-Lightweight, local, and focused on the reading experience.
+**Good for:** journals and personal records, reading notes and study material, long articles and research documents, novel drafts and project documents — any long text you want to resume later.
 
-> The community-directory display name is **Diary Reading Anchors** (formerly "Diary Anchor"); the repo and command IDs keep `diary-anchor` for compatibility. See [README.md](README.md) for the full Chinese manual.
+Fully local and offline: it only reads/writes its own `data.json`, never touches your Markdown, and needs no account or network.
+
+> The repo and command IDs keep `diary-anchor` for compatibility; the community-directory display name is **Diary Reading Anchors** (formerly "Diary Anchor"). Full Chinese manual: [README.md](README.md).
 >
-> Desktop and mobile (Android / iOS) Obsidian 1.7.2+ supported. All data stays in `<vault>/.obsidian/plugins/diary-anchor/data.json` — no network, no accounts, no telemetry, and your Markdown is never modified.
+> Obsidian 1.7.2+ on desktop (Windows / macOS / Linux) and mobile (Android / iOS). Install from [GitHub Releases](https://github.com/Fengsy2007/obsidian-diary-anchor/releases).
 
 ## What it does
 
