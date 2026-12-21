@@ -29,12 +29,12 @@
 
 - [x] 仓库公开，源码在 GitHub：`Fengsy2007/obsidian-diary-anchor`
 - [x] 仓库根目录有 `README.md`、`LICENSE`、`manifest.json`
-- [x] `manifest.json` 中 `version: 1.0.1`，Release tag 同为 `1.0.1`
-- [x] Release `1.0.1` 附带 `main.js`、`manifest.json`、`styles.css`
-- [x] `versions.json` 包含 `"1.0.1": "1.7.2"`（与 `minAppVersion` 一致；代码用到 `Workspace.revealLeaf`，@since 1.7.2）
+- [x] `manifest.json` 中 `version: 1.1.0`，Release tag 同为 `1.1.0`
+- [x] Release `1.1.0` 附带 `main.js`、`manifest.json`、`styles.css`
+- [x] `versions.json` 包含 `"1.1.0": "1.7.2"`（与 `minAppVersion` 一致；代码用到 `Workspace.revealLeaf`，@since 1.7.2）
 
 > 审核反馈的处理方式：目录条目一旦 live，自动审核绑定的是当时的 tag（如 `1.0.0` / commit `703d4da`）。修改仓库代码后必须**发布递增版本的新 Release**（如 `1.0.1`），审核器才会重新读取；只推 main 或改动旧 Release 的描述都不会触发复审。
-- [x] `isDesktopOnly: true`；无 `fundingUrl`
+- [x] `isDesktopOnly: false`（支持桌面与移动端；无 Node.js / Electron 依赖、无正则 lookbehind）；无 `fundingUrl`
 - [x] 命令 ID 为 `add-diary-anchor` / `open-anchor-sidebar`，未重复包含插件 ID
 - [x] 无遥测、无联网请求、无广告、无自动更新、无混淆代码
 - [x] MIT 许可证 + `THIRD-PARTY-NOTICES.md` 来源说明

@@ -4,6 +4,7 @@ import {
   type MarkdownFileInfo,
   Menu,
   Notice,
+  Platform,
   Plugin,
   TAbstractFile,
   TFile,
@@ -45,6 +46,12 @@ type SetViewStateFn = (
   eState?: Record<string, unknown>,
 ) => Promise<void>;
 
+type OnPaneMenuFn = (
+  this: MarkdownView,
+  menu: Menu,
+  source: string,
+) => void;
+
 const OPEN_SUPPRESSION_MS = 2500;
 const MAX_READY_RETRIES = 6;
 
@@ -66,6 +73,8 @@ export default class DiaryAnchorPlugin extends Plugin {
 
   private originalSetViewState: SetViewStateFn | null = null;
   private patchedSetViewState: SetViewStateFn | null = null;
+  private originalOnPaneMenu: OnPaneMenuFn | null = null;
+  private patchedOnPaneMenu: OnPaneMenuFn | null = null;
   private shuttingDown = false;
 
   override async onload(): Promise<void> {
@@ -97,6 +106,13 @@ export default class DiaryAnchorPlugin extends Plugin {
       name: "添加日记锚点",
       callback: () => {
         void this.addAnchorFromActiveView();
+      },
+    });
+    this.addCommand({
+      id: "add-anchor-quick",
+      name: "快速添加锚点（免命名）",
+      callback: () => {
+        void this.addAnchorFromActiveView(true);
       },
     });
     this.addCommand({
@@ -136,6 +152,16 @@ export default class DiaryAnchorPlugin extends Plugin {
       }),
     );
 
+    // Reading-view right click (desktop) / long press (mobile) adds an anchor
+    // at the paragraph under the finger. Capture first so our menu replaces the
+    // native one only when we can actually map the touch point to a paragraph.
+    this.registerDomEvent(
+      document,
+      "contextmenu",
+      (evt: MouseEvent) => this.onPreviewContextMenu(evt),
+      { capture: true },
+    );
+
     const scrollHandler = (evt: Event): void => this.positionManager.handleScrollEvent(evt);
     this.registerDomEvent(window, "scroll", scrollHandler, { capture: true, passive: true });
     this.registerEvent(
@@ -160,6 +186,8 @@ export default class DiaryAnchorPlugin extends Plugin {
     this.app.workspace.onLayoutReady(() => this.initializeAfterLayout());
     this.patchSetViewState();
     this.register(() => this.unpatchSetViewState());
+    this.patchPaneMenu();
+    this.register(() => this.unpatchPaneMenu());
   }
 
   override onunload(): void {
@@ -170,6 +198,7 @@ export default class DiaryAnchorPlugin extends Plugin {
     if (this.shuttingDown) return;
     this.shuttingDown = true;
     this.unpatchSetViewState();
+    this.unpatchPaneMenu();
     try {
       await this.positionManager.flushAll();
     } catch (error) {
@@ -222,22 +251,27 @@ export default class DiaryAnchorPlugin extends Plugin {
     const workspace = this.app.workspace;
     const existing = workspace.getLeavesOfType(VIEW_TYPE_DIARY_ANCHOR);
     const leaf = existing.length > 0 ? existing[0] : null;
+
+    // On mobile the sidebars are drawer-like and Obsidian manages their
+    // visibility itself; there is no stable collapse() to toggle. Revealing
+    // the leaf is the reliable way to open the anchor list on a phone.
+    if (Platform.isMobile) {
+      await this.activateSidebar();
+      return;
+    }
+
     const split = workspace.rightSplit as unknown as {
       collapsed?: boolean;
       collapse?: () => void;
     } | null;
-    if (leaf && split && !split.collapsed) {
+    if (leaf && split && !split.collapsed && typeof split.collapse === "function") {
       const viewEl = (leaf.view as unknown as { containerEl?: HTMLElement } | null)
         ?.containerEl;
       // Visible when the dock is expanded and this leaf's tab is in front
       // (not hidden behind another right-sidebar tab).
       const visible = !viewEl || viewEl.getClientRects().length > 0;
       if (visible) {
-        if (typeof split.collapse === "function") {
-          split.collapse();
-        } else {
-          (split as { collapsed?: boolean }).collapsed = true;
-        }
+        split.collapse();
         return;
       }
     }
@@ -250,6 +284,10 @@ export default class DiaryAnchorPlugin extends Plugin {
     let leaf: WorkspaceLeaf | null = existing.length > 0 ? existing[0] : null;
     if (!leaf) {
       leaf = workspace.getRightLeaf(false) ?? workspace.getRightLeaf(true);
+      // Some mobile layouts have no right dock available; use the left one.
+      if (!leaf && Platform.isMobile) {
+        leaf = workspace.getLeftLeaf(false) ?? workspace.getLeftLeaf(true);
+      }
       if (!leaf) return;
       await leaf.setViewState({ type: VIEW_TYPE_DIARY_ANCHOR, active: false });
     }
@@ -377,20 +415,40 @@ export default class DiaryAnchorPlugin extends Plugin {
     });
   }
 
-  private async addAnchorFromActiveView(): Promise<void> {
-    const view = this.app.workspace.getActiveViewOfType(MarkdownView);
+  async addAnchorFromActiveView(quick = false): Promise<void> {
+    let view = this.app.workspace.getActiveViewOfType(MarkdownView);
+    if (!view || !view.file) {
+      // When the anchor sidebar is the active leaf (common on mobile), fall
+      // back to the most recently active Markdown leaf so the command still
+      // targets the note the user was reading.
+      const leaves = this.app.workspace.getLeavesOfType("markdown");
+      const last = this.lastActiveLeaf;
+      if (last && leaves.includes(last) && last.view instanceof MarkdownView && last.view.file) {
+        view = last.view;
+      } else {
+        const candidate = leaves.find(
+          (leaf) => leaf.view instanceof MarkdownView && !!leaf.view.file,
+        );
+        view = candidate && candidate.view instanceof MarkdownView ? candidate.view : null;
+      }
+    }
     if (!view || !view.file) {
       new Notice("请先打开一篇 Markdown 日记。");
       return;
     }
     if (view.getMode() === "preview") {
-      await this.addAnchorFromReadingView(view);
+      await this.addAnchorFromReadingView(view, quick);
     } else {
-      await this.addAnchorFromEditor(view, view.editor, view.editor.getCursor().line);
+      await this.addAnchorFromEditor(view, view.editor, view.editor.getCursor().line, quick);
     }
   }
 
-  private async addAnchorFromEditor(view: MarkdownView, editor: Editor, line: number): Promise<void> {
+  private async addAnchorFromEditor(
+    view: MarkdownView,
+    editor: Editor,
+    line: number,
+    quick = false,
+  ): Promise<void> {
     const file = view.file;
     if (!file) return;
     let content: string;
@@ -405,10 +463,11 @@ export default class DiaryAnchorPlugin extends Plugin {
       new Notice("当前位置没有可锚定的段落。");
       return;
     }
-    this.promptCreateAnchor(file, blocks, blockIndex);
+    if (quick) this.createAnchorNow(file, blocks, blockIndex);
+    else this.promptCreateAnchor(file, blocks, blockIndex);
   }
 
-  private async addAnchorFromReadingView(view: MarkdownView): Promise<void> {
+  private async addAnchorFromReadingView(view: MarkdownView, quick = false): Promise<void> {
     const file = view.file;
     if (!file) return;
     let content: string;
@@ -430,7 +489,8 @@ export default class DiaryAnchorPlugin extends Plugin {
     if (lineScroll !== null) {
       const blockIndex = blockIndexAtLine(blocks, Math.floor(lineScroll));
       if (blockIndex >= 0 && blocks[blockIndex]) {
-        this.promptCreateAnchor(file, blocks, blockIndex);
+        if (quick) this.createAnchorNow(file, blocks, blockIndex);
+        else this.promptCreateAnchor(file, blocks, blockIndex);
         return;
       }
     }
@@ -462,7 +522,96 @@ export default class DiaryAnchorPlugin extends Plugin {
       new Notice("无法把当前阅读位置对应到正文段落。");
       return;
     }
-    this.promptCreateAnchor(file, blocks, blockIndex);
+    if (quick) this.createAnchorNow(file, blocks, blockIndex);
+    else this.promptCreateAnchor(file, blocks, blockIndex);
+  }
+
+  /**
+   * Right-click (desktop) or long-press (mobile) on a rendered paragraph in
+   * reading mode: offer to add an anchor at exactly that paragraph.
+   */
+  private onPreviewContextMenu(evt: MouseEvent): void {
+    if (evt.defaultPrevented) return;
+    const target = evt.target;
+    if (!(target instanceof HTMLElement)) return;
+    const preview = target.closest(".markdown-preview-view");
+    if (!preview) return;
+
+    const view = this.app.workspace
+      .getLeavesOfType("markdown")
+      .map((leaf) => leaf.view)
+      .find(
+        (candidate): candidate is MarkdownView =>
+          candidate instanceof MarkdownView && candidate.containerEl.contains(preview),
+      );
+    if (!view || !view.file || view.getMode() !== "preview") return;
+
+    const section =
+      target.closest<HTMLElement>(".markdown-preview-section > div") ??
+      target.closest<HTMLElement>(".markdown-preview-section");
+    if (!section) return;
+
+    // Suppress the native menu synchronously; it must happen in this event
+    // turn, not after the async vault read below.
+    evt.preventDefault();
+    evt.stopPropagation();
+
+    const file = view.file;
+    const scroller = getScroller(view, "preview");
+    const maxScroll = scroller ? Math.max(0, scroller.scrollHeight - scroller.clientHeight) : 0;
+    const ratio = maxScroll > 0 ? clamp(scroller!.scrollTop / maxScroll, 0, 1) : 0;
+    const x = Number.isFinite(evt.clientX) ? evt.clientX : 0;
+    const y = Number.isFinite(evt.clientY) ? evt.clientY : 0;
+
+    void (async () => {
+      let content: string;
+      try {
+        content = await this.app.vault.cachedRead(file);
+      } catch {
+        new Notice("读取日记失败，无法添加锚点。");
+        return;
+      }
+      const blocks = parseBlocks(content);
+      let blockIndex = findBlockIndexForPreviewElement(section, blocks, ratio);
+      if (blockIndex < 0 || !blocks[blockIndex]) {
+        // Fall back to the paragraph at the viewport top so the gesture still
+        // produces a usable anchor instead of doing nothing.
+        const lineScroll = getLineScroll(view);
+        if (lineScroll !== null) blockIndex = blockIndexAtLine(blocks, Math.floor(lineScroll));
+      }
+      if (blockIndex < 0 || !blocks[blockIndex]) {
+        new Notice("无法定位该段落，请点段落文字后再试。");
+        return;
+      }
+
+      const menu = new Menu();
+      menu.addItem((item) => {
+        item
+          .setTitle("在此添加锚点")
+          .setIcon("bookmark-plus")
+          .onClick(() => this.createAnchorNow(file, blocks, blockIndex));
+      });
+      menu.addItem((item) => {
+        item
+          .setTitle("添加并命名…")
+          .setIcon("pencil")
+          .onClick(() => this.promptCreateAnchor(file, blocks, blockIndex));
+      });
+      menu.showAtPosition({ x, y });
+    })();
+  }
+
+  /** Create an anchor immediately using its auto name, with no naming dialog. */
+  private createAnchorNow(file: TFile, blocks: Block[], blockIndex: number): void {
+    const block = blocks[blockIndex];
+    const autoName = defaultAnchorName(block) || `锚点 ${this.anchorManager.count(file.path) + 1}`;
+    const anchor = this.anchorManager.createAnchor(file.path, blocks, blockIndex, autoName);
+    if (!anchor) {
+      new Notice("创建锚点失败，请重试。");
+      return;
+    }
+    new Notice(`已快速添加锚点“${anchor.name}”。可在锚点列表中重命名。`);
+    this.refreshSidebar();
   }
 
   private promptCreateAnchor(file: TFile, blocks: Block[], blockIndex: number): void {
@@ -479,9 +628,10 @@ export default class DiaryAnchorPlugin extends Plugin {
           new Notice("创建锚点失败，请重试。");
           return;
         }
-        new Notice(
-          `已添加锚点“${anchor.name}”。点击底部状态栏“锚点”或左侧书签图标可打开锚点列表。`,
-        );
+        const openHint = Platform.isMobile
+          ? "点击书签图标可打开锚点列表。"
+          : "点击底部状态栏“锚点”或左侧书签图标可打开锚点列表。";
+        new Notice(`已添加锚点“${anchor.name}”。${openHint}`);
         this.refreshSidebar();
       },
     }).open();
@@ -623,6 +773,66 @@ export default class DiaryAnchorPlugin extends Plugin {
     }
     this.originalSetViewState = null;
     this.patchedSetViewState = null;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Pane ("more options") menu entries
+  // ---------------------------------------------------------------------------
+
+  private patchPaneMenu(): void {
+    if (this.originalOnPaneMenu) return;
+    const proto = MarkdownView.prototype as unknown as { onPaneMenu?: OnPaneMenuFn };
+    const original = proto.onPaneMenu;
+    if (typeof original !== "function") return;
+    const plugin = this;
+    const patched: OnPaneMenuFn = function (menu, source) {
+      // The header "more options" menu has no public extension event and its
+      // entries are prepended so they stay at the top of the mobile sheet.
+      if (source === "more-options" && plugin.shouldAddPaneMenuItems(this)) {
+        plugin.addAnchorPaneMenuItems(menu);
+      }
+      original.call(this, menu, source);
+    };
+    proto.onPaneMenu = patched;
+    this.originalOnPaneMenu = original;
+    this.patchedOnPaneMenu = patched;
+  }
+
+  private unpatchPaneMenu(): void {
+    const proto = MarkdownView.prototype as unknown as { onPaneMenu?: OnPaneMenuFn };
+    if (this.originalOnPaneMenu && proto.onPaneMenu === this.patchedOnPaneMenu) {
+      proto.onPaneMenu = this.originalOnPaneMenu;
+    }
+    this.originalOnPaneMenu = null;
+    this.patchedOnPaneMenu = null;
+  }
+
+  private shouldAddPaneMenuItems(view: MarkdownView): boolean {
+    return view.file?.extension === "md";
+  }
+
+  private addAnchorPaneMenuItems(menu: Menu): void {
+    // "pane" is the built-in section for note-level view actions on the
+    // "more options" menu, which keeps these entries near the top of the
+    // mobile bottom-sheet instead of below the fold.
+    menu.addItem((item) => {
+      item
+        .setTitle("添加锚点")
+        .setIcon("bookmark-plus")
+        .setSection("pane")
+        .onClick(() => {
+          void this.addAnchorFromActiveView();
+        });
+    });
+    menu.addItem((item) => {
+      item
+        .setTitle("打开锚点列表")
+        .setIcon("bookmark")
+        .setSection("pane")
+        .onClick(() => {
+          void this.activateSidebar();
+        });
+    });
   }
 
   private isTokenCurrent(leaf: WorkspaceLeaf, token: number): boolean {

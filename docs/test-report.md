@@ -118,7 +118,7 @@ npm run package         → 产出 dist/diary-anchor/（main.js、manifest.json�
 | 路径 | 说明 |
 |---|---|
 | `main.js`（根目录） | 可直接使用的构建产物（与 `dist/diary-anchor/main.js` 一致） |
-| `manifest.json` | 插件清单：`id: diary-anchor`，`version: 1.0.1`，`minAppVersion: 1.7.2`，`isDesktopOnly: true` |
+| `manifest.json` | 插件清单：`id: diary-anchor`，`version: 1.1.0`，`minAppVersion: 1.7.2`，`isDesktopOnly: false`（桌面 + 移动端） |
 | `styles.css` | 侧栏、弹窗、遮罩样式（跟随 Obsidian 主题变量） |
 | `dist/diary-anchor/` | 打包好的安装文件夹：把整个文件夹复制到 `<仓库>/.obsidian/plugins/diary-anchor/` 即可 |
 | `src/` | 全部 TypeScript 源码（9 个模块） |
@@ -137,4 +137,4 @@ npm run package         → 产出 dist/diary-anchor/（main.js、manifest.json�
 3. 阅读模式下按行滚动会吸附到离目标最近的已渲染区块边界，落点与目标行可能相差 1–4 行（像素微调后段落仍位于视口上方约 1/4 处）；编辑模式落点精确到行。
 3. **经验阈值**：模糊匹配候选阈值 0.55、接受阈值 0.62 / 领先 0.06 / 高置信 0.84、候选去重 0.45 等为经验值；如真实日记中出现误判或漏判，可在 `src/locator.ts` 与 `src/view-utils.ts` 中调整并补充测试用例。
 4. `AnchorRecord.scrollOffset` 字段为第一阶段方案预留，目前仅保存/清洗，不参与跳转落点。
-5. 侧栏条目悬停操作按钮在触摸屏上不可用（右键菜单可用）。
+5. 侧栏条目悬停操作按钮在触摸屏上不可用（右键菜单可用）——1.1.0 已在触屏下改为常显并放大点击区域，长按条目亦可呼出菜单。

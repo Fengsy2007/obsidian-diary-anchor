@@ -18,7 +18,7 @@ Lightweight, local, and focused on the reading experience.
 
 > The community-directory display name is **Diary Reading Anchors** (formerly "Diary Anchor"); the repo and command IDs keep `diary-anchor` for compatibility. See [README.md](README.md) for the full Chinese manual.
 >
-> Desktop Obsidian 1.7.2+ required. All data stays in `<vault>/.obsidian/plugins/diary-anchor/data.json` — no network, no accounts, no telemetry, and your Markdown is never modified.
+> Desktop and mobile (Android / iOS) Obsidian 1.7.2+ supported. All data stays in `<vault>/.obsidian/plugins/diary-anchor/data.json` — no network, no accounts, no telemetry, and your Markdown is never modified.
 
 ## What it does
 
@@ -38,11 +38,12 @@ Anchors are matched by normalized paragraph text, surrounding context and headin
 2. Put the three files into `<your vault>/.obsidian/plugins/diary-anchor/`.
 3. Restart Obsidian and enable **Diary Reading Anchors** under Settings → Community plugins.
 
-Desktop Obsidian 1.7.2+ is required (tested on 1.15.1, Windows). Mobile is not supported.
+Obsidian 1.7.2+ on desktop or mobile (Android / iOS). Tested on 1.15.1 (Windows) and on an Android emulator; on phones the sidebar is a drawer and rename/delete buttons stay visible because there is no hover.
 
-## Find the anchor list
+## Add anchors and open the list
 
-Click the **🔖 锚点 N** item in the bottom status bar or the bookmark ribbon icon to show / hide the right sidebar. You can also run the command **打开锚点侧栏**.
+- **Add an anchor**: tap the **⋮ (more options)** menu at the top right of a note → **添加锚点** (works in both editing and reading mode; in reading mode it uses the first visible paragraph at the top of the viewport), or run the command **添加日记锚点**. On an empty anchor list you can also tap **+ 添加锚点**; on desktop right-click in the editor works too.
+- **Open the anchor list**: tap **⋮ → 打开锚点列表**, the **🔖 锚点 N** item in the bottom status bar, or the bookmark ribbon icon. You can also run the command **打开锚点侧栏**.
 
 ## Privacy
 

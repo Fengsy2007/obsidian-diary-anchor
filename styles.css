@@ -55,14 +55,25 @@
   padding-top: 8px;
 }
 
-.diary-anchor-single-hint {
-  margin: 0 4px 6px;
-  padding: 6px 8px;
+.diary-anchor-add-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: 0 0 auto;
+  min-height: 32px;
+  margin: 4px auto;
+  padding: 5px 14px;
+  border: 1px solid var(--background-modifier-border);
   border-radius: var(--radius-s);
-  background: var(--background-secondary);
-  color: var(--text-muted);
-  font-size: var(--font-ui-smaller);
-  line-height: 1.45;
+  background: var(--interactive-normal);
+  color: var(--text-normal);
+  font-size: var(--font-ui-small);
+  cursor: pointer;
+}
+
+.diary-anchor-add-button:hover {
+  background: var(--interactive-hover);
 }
 
 .diary-anchor-item {
@@ -171,31 +182,6 @@
   height: 14px;
 }
 
-.diary-anchor-empty {
-  padding: 22px 10px 10px;
-  color: var(--text-muted);
-  font-size: var(--font-ui-smaller);
-  line-height: 1.55;
-  text-align: center;
-}
-
-.diary-anchor-empty-title {
-  margin-bottom: 6px;
-  color: var(--text-normal);
-  font-size: var(--font-ui-small);
-  font-weight: 500;
-}
-
-.diary-anchor-empty-hint {
-  color: var(--text-muted);
-}
-
-.diary-anchor-empty-note {
-  margin-top: 12px;
-  color: var(--text-faint);
-  line-height: 1.5;
-}
-
 /* Prompt / confirm modals */
 
 .diary-anchor-modal .diary-anchor-prompt-input {
@@ -253,4 +239,71 @@
 .diary-anchor-status-icon svg {
   width: 14px;
   height: 14px;
+}
+
+/* ---------------------------------------------------------------------------
+   Mobile / touch devices
+   ---------------------------------------------------------------------------
+   There is no hover on a phone, so the rename/delete actions must stay
+   visible, and every tappable target has to be large enough for a finger.
+   --------------------------------------------------------------------------- */
+
+@media (hover: none), (pointer: coarse) {
+  .diary-anchor-item {
+    padding: 10px 10px 10px 12px;
+  }
+
+  .diary-anchor-item-actions {
+    opacity: 1;
+    pointer-events: auto;
+    gap: 4px;
+  }
+
+  .diary-anchor-icon-button {
+    width: 34px;
+    height: 34px;
+    padding: 6px;
+  }
+
+  .diary-anchor-icon-button svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .diary-anchor-status {
+    min-width: 44px;
+    min-height: 30px;
+    justify-content: center;
+    padding: 0 4px;
+  }
+
+  .diary-anchor-add-button {
+    min-height: 40px;
+    padding: 8px 16px;
+  }
+
+  .diary-anchor-modal-buttons button {
+    min-height: 40px;
+  }
+
+  /* iOS Safari zooms the page when an input is smaller than 16px on focus. */
+  .diary-anchor-modal .diary-anchor-prompt-input {
+    min-height: 40px;
+    font-size: 16px;
+  }
+}
+
+/* iOS notch / home-indicator safe area when the sidebar is a drawer. */
+.diary-anchor-sidebar {
+  padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (max-width: 480px) {
+  .diary-anchor-sidebar {
+    padding: 8px 8px calc(12px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .diary-anchor-item-snippet {
+    -webkit-line-clamp: 3;
+  }
 }

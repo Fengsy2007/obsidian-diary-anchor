@@ -74,50 +74,25 @@ export class DiaryAnchorView extends ItemView {
       this.fileEl.setAttribute("title", path ?? "");
     }
 
-    if (!path) {
-      this.renderEmpty(list, false);
-      return;
-    }
+    if (!path) return;
 
     const anchors = this.plugin.anchorManager.getAnchors(path).slice();
     if (this.countEl) this.countEl.setText(anchors.length > 0 ? String(anchors.length) : "");
 
     anchors.sort((a, b) => effectiveLine(a) - effectiveLine(b) || a.createdAt - b.createdAt);
 
-    if (anchors.length === 0) {
-      this.renderEmpty(list, !!file);
-      return;
-    }
-
-    if (anchors.length === 1) {
-      list.createDiv({
-        cls: "diary-anchor-single-hint",
-        text: "当前只有一个锚点，打开日记时会自动跳转到它。",
-      });
-    }
+    // Keep the add button visible even when anchors already exist, so adding a
+    // second anchor does not force the user back to the command palette.
+    const addBtn = list.createEl("button", {
+      cls: "diary-anchor-add-button mod-cta",
+      text: "+ 添加锚点",
+    });
+    addBtn.addEventListener("click", () => {
+      void this.plugin.addAnchorFromActiveView();
+    });
 
     for (const anchor of anchors) {
       this.renderItem(list, path, anchor);
-    }
-  }
-
-  private renderEmpty(list: HTMLElement, hasFile: boolean): void {
-    const empty = list.createDiv({ cls: "diary-anchor-empty" });
-    empty.createDiv({
-      cls: "diary-anchor-empty-title",
-      text: hasFile ? "当前日记没有锚点" : "未打开日记",
-    });
-    empty.createDiv({
-      cls: "diary-anchor-empty-hint",
-      text: hasFile
-        ? "在正文中右键选择“添加日记锚点”，或使用命令面板中的“添加日记锚点”。"
-        : "打开一篇 Markdown 日记后，这里会显示它的锚点。",
-    });
-    if (hasFile) {
-      empty.createDiv({
-        cls: "diary-anchor-empty-note",
-        text: "添加两个及以上锚点后，打开日记时会显示此菜单；只添加一个则自动跳转。",
-      });
     }
   }
 
@@ -188,7 +163,12 @@ export class DiaryAnchorView extends ItemView {
         .setIcon("trash-2")
         .onClick(() => this.confirmDelete(path, anchor));
     });
-    menu.showAtMouseEvent(evt);
+    // Use coordinates rather than the raw MouseEvent so the same menu also
+    // works for touch long-press, where pointer fields may be incomplete.
+    menu.showAtPosition({
+      x: Number.isFinite(evt.clientX) ? evt.clientX : 0,
+      y: Number.isFinite(evt.clientY) ? evt.clientY : 0,
+    });
   }
 
   private promptRename(path: string, anchor: AnchorRecord): void {
